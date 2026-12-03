@@ -20,6 +20,14 @@ EOT
     ])
     error_message = "must be at least 30"
   }
-  # Note: 3 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  validation {
+    condition = alltrue([
+      for k, v in var.managed_disk_sas_tokens : (
+        contains(["Read", "Write"], v.access_level)
+      )
+    ])
+    error_message = "must be one of: Read, Write"
+  }
+  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
