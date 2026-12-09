@@ -5,12 +5,22 @@ Required:
     - access_level
     - duration_in_seconds
     - managed_disk_id
+Optional:
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
 EOT
 
   type = map(object({
     access_level        = string
     duration_in_seconds = number
     managed_disk_id     = string
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
