@@ -25,6 +25,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.managed_disk_sas_tokens : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.managed_disk_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.managed_disk_sas_tokens : (
         v.duration_in_seconds >= 30
       )
     ])
@@ -36,8 +44,7 @@ EOT
         contains(["Read", "Write"], v.access_level)
       )
     ])
-    error_message = "must be one of: Read, Write"
+    error_message = "must be one of: \"Read\", \"Write\""
   }
-  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
